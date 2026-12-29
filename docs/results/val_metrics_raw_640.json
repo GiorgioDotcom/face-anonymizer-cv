@@ -1,0 +1,97 @@
+{
+ "yolo": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": 0.010832833126187325,
+  "AP50": 0.6375904920256955,
+  "AP50_95": 0.32300736695891,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.06504647115222709,
+    "recall": 0.1718483088486505
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.6564614626980585,
+    "recall": 0.7380238523552535
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.9594113904017443,
+    "recall": 0.9626140712393289
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.9910025839875021,
+    "recall": 0.992
+   }
+  },
+  "precision": 0.22767783089288676,
+  "recall": 0.6995320391048511,
+  "leak_rate": 0.1293147384515591,
+  "background_hidden": 0.019994629536999407,
+  "leak_rate_no_margin": 0.16642728073020432,
+  "leak_rate_faces_over_20px": 0.03074250976986539,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.9521804511278196
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.9400630914826499
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.8318230277185501
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.9517728879261201
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.8631756756756757
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.698076923076923
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.9140667761357416
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.7938517179023508
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.9089310504396113
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.8985915492957747
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.010832833126187325,
+   "background_hidden": 0.019994629536999407,
+   "at_target_recall": {
+    "threshold": 0.018970677629113197,
+    "recall": 0.9000434216239688,
+    "precision": 0.5325796505652621,
+    "target_reached": true
+   }
+  }
+ }
+}

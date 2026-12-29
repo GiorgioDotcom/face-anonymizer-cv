@@ -1,0 +1,13 @@
+numpy>=1.26
+opencv-python>=4.9,<5     # Haar cascades + HOGDescriptor in the main package (5.x dropped HOGDescriptor)
+scikit-learn>=1.4         # linear SVM, metrics (joblib comes with it)
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.2          # YOLOv8 fine-tuning
+pyyaml>=6.0
+matplotlib>=3.8
+pandas>=2.2
+tqdm>=4.66
+pillow-heif>=0.18         # HEIC photos (iPhone)
+streamlit>=1.43           # web demo with webcam (extra points)
+pytest>=8.0

@@ -1,0 +1,97 @@
+{
+ "yolo": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": 0.07408155500888824,
+  "AP50": 0.7564504515909571,
+  "AP50_95": 0.38760105978241316,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.26582177981451255,
+    "recall": 0.4120259651520328
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.790290583744045,
+    "recall": 0.798654140848824
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.9525965067514528,
+    "recall": 0.9367088607594937
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.9635545047979875,
+    "recall": 0.968
+   }
+  },
+  "precision": 0.5833099283808454,
+  "recall": 0.7698188389009869,
+  "leak_rate": 0.14933049159060371,
+  "background_hidden": 0.019999213366433014,
+  "leak_rate_no_margin": 0.18218041977482277,
+  "leak_rate_faces_over_20px": 0.06860616587060356,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.9335338345864662
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.9391617845876521
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.8259594882729211
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.9468703682590355
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.8665540540540541
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.6666666666666666
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.9082284254698048
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.7504520795660036
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.8999537251272559
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.9112676056338028
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.07408155500888824,
+   "background_hidden": 0.019999213366433014,
+   "at_target_recall": {
+    "threshold": 0.07563601434230804,
+    "recall": 0.9000434216239688,
+    "precision": 0.7939328941320668,
+    "target_reached": true
+   }
+  }
+ }
+}

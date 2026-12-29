@@ -1,0 +1,97 @@
+{
+ "yolo": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": 0.01413287315517664,
+  "AP50": 0.6308735938391589,
+  "AP50_95": 0.3196106240488569,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.06391217842668853,
+    "recall": 0.16979842842500853
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.6478699088070836,
+    "recall": 0.7250982743687121
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.9573454455113729,
+    "recall": 0.9605534294966147
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.9891795828310566,
+    "recall": 0.988
+   }
+  },
+  "precision": 0.2681385172246133,
+  "recall": 0.6898948246304962,
+  "leak_rate": 0.14585553444840846,
+  "background_hidden": 0.0199981085526246,
+  "leak_rate_no_margin": 0.18431172682203587,
+  "leak_rate_faces_over_20px": 0.03577941815023882,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.9449624060150376
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.9371338440739072
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.820362473347548
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.9481245011971269
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.8538851351351351
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.6743589743589744
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.90658638934501
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.7974683544303798
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.9023600185099491
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.8859154929577465
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.01413287315517664,
+   "background_hidden": 0.0199981085526246,
+   "at_target_recall": {
+    "threshold": 0.01488853245973587,
+    "recall": 0.9000434216239688,
+    "precision": 0.48516056549012265,
+    "target_reached": true
+   }
+  }
+ }
+}

@@ -1,0 +1,83 @@
+# Single source of truth for every parameter of the pipeline.
+# Every value here must be explainable at the oral exam: log the reason in DECISIONS.md.
+
+seed: 42
+
+paths:
+  wider: data/raw/wider_face         # WIDER FACE: WIDER_train/, WIDER_val/, wider_face_split/
+  own: data/raw/own                  # optional: a few own images/videos (only consenting people)
+  yolo: data/processed/yolo          # WIDER converted to YOLO format by scripts/prepare_wider.py
+  processed: data/processed          # generated files (do not edit by hand)
+  models: models
+  logs: logs
+
+data:
+  # Our train/val are carved from WIDER_train, grouped by EVENT folder (e.g. "0--Parade"):
+  # images of the same event share people, places and lighting, so they never cross splits.
+  # The official WIDER_val is our untouched TEST set (WIDER test labels are not public).
+  split: {train: 0.85, val: 0.15}
+  group_by: event
+  min_face_px: 20                    # smaller faces are skipped when training the classical detector
+
+preprocessing:
+  use_for: [hog-svm]                 # measured on validation: it slightly lowers Viola-Jones and YOLO, so they skip it
+  image_size: 640                    # YOLO input size (Ultralytics letterboxes internally)
+  clahe: {clip_limit: 2.0, tile_grid: 8}   # dark scenes: local contrast so dim faces are still found
+  denoise: bilateral                 # removes sensor noise, keeps the edges HOG relies on
+  augmentation:
+    hflip: 0.5                       # a face mirrored is still a face
+    vflip: 0.0                       # upside-down faces are not a real case
+    brightness: 0.3                  # indoor/outdoor, day/night
+    rotation_deg: 5                  # tilted heads; kept small because rotated boxes become loose
+
+classical:
+  # Baseline 1, trained by us: HOG + linear SVM, sliding window over an image pyramid
+  hog: {win_size: [64, 64], block_size: [16, 16], block_stride: [8, 8], cell_size: [8, 8], nbins: 9}
+  svm_c: 0.01
+  window_stride: 8
+  pyramid_scale: 1.25
+  upscale: 2.0                       # pyramid starts at 2x: smallest detectable face 32 px instead of 64
+  neg_per_image: 10                  # random background patches per training image
+  neg_max_iou: 0.3                   # a patch overlapping a face more than this is not a negative
+  hard_negative_rounds: 2            # retrain once with the false positives of the first model
+  max_hard_per_image: 50             # cap, most confident mistakes first (also bounds memory)
+  score_threshold: 0.0               # SVM decision value above which a window is a face
+  # Baseline 2, reference only: OpenCV pre-trained Viola-Jones Haar cascade (frontal faces)
+  viola_jones: {scale_factor: 1.1, min_neighbors: 5, min_size: [24, 24]}
+
+deep:
+  detector: yolov8n.pt               # COCO weights: no "face" class, so the face head is really trained by us
+  optimizer: AdamW                   # explicit: Ultralytics "auto" would ignore lr0
+  batch: 16                          # what fits in memory with crowded 640 px images
+  workers: 2                         # data loading processes: few, to leave memory to the GPU (shared on Mac)
+  freeze_layers: 10                  # phase 1: backbone (layers 0-9) frozen
+  epochs_frozen: 3                   # phase 1: just enough for the new head to settle
+  lr0: 0.001
+  epochs_full: 25                    # phase 2: whole network, bounded by local GPU time
+  lr0_full: 0.0005                   # lower: refine the pre-trained backbone, do not overwrite it
+  scales: [640, 1280]                # detection runs at both sizes and the boxes are merged
+  fine_max_frac: 0.1                 # the 1280 pass only adds faces shorter than 10% of the image: its false alarms are mostly large boxes
+  close_mosaic: 5                    # last epochs on real, un-stitched images
+
+postprocessing:
+  nms_iou: 0.4
+  conf_threshold: 0.25               # low on purpose: a missed face is a privacy leak, a false alarm only blurs background
+  max_det: 1000                      # WIDER crowds go beyond the usual limit of 300 per image
+  box_margin: 0.2                    # detectors box the face tightly: hair and ears also identify a person
+  operating_point: {viola-jones: null, hog-svm: -0.425, yolo: 0.0149}   # score threshold per detector, from validation (scripts/evaluate.py)
+  temporal: {keep_frames: 5, match_iou: 0.3}   # video: keep blurring a face missed for a few frames
+
+anonymization:
+  method: gaussian                   # gaussian | pixelate | fill
+  shape: ellipse                     # ellipse | rect
+  blur_kernel_frac: 0.5              # Gaussian kernel = half the face size: strong enough not to be readable
+  pixel_blocks: 8                    # pixelate: the face becomes an 8x8 grid
+
+evaluation:
+  iou_threshold: 0.5                 # AP@0.5 (+ AP@0.5:0.95), also by face height (scale groups of the WIDER paper)
+  max_background_hidden: 0.02        # operating point: lowest threshold that blurs at most 2% of the background on validation
+  target_recall: 0.90                # also reported: precision when 90% of the faces are found
+  leak_coverage: 0.5                 # a face less than 50% covered by the blur counts as leaked
+  operating_min_px: 20               # target recall and size-limited metrics on faces at least this tall (same limit as min_face_px)
+  size_groups: {tiny: [0, 10], small: [10, 50], medium: [50, 300], large: [300, 100000]}   # face height in px
+  low_score: {hog-svm: -0.5, viola-jones: null, yolo: 0.001}   # thresholds used only to draw the full PR curve

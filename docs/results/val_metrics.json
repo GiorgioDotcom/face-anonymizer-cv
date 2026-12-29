@@ -1,0 +1,287 @@
+{
+ "viola-jones": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": -1.6639108657836914,
+  "AP50": 0.16834800803148486,
+  "AP50_95": 0.059595925379939164,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.0,
+    "recall": 0.0
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.12700112508047146,
+    "recall": 0.1310547005130255
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.4640395689361722,
+    "recall": 0.5007359434795408
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.7507706253655175,
+    "recall": 0.768
+   }
+  },
+  "precision": 0.7087770840984209,
+  "recall": 0.17884446091831535,
+  "leak_rate": 0.8035490895612287,
+  "background_hidden": 0.01267348842456854,
+  "leak_rate_no_margin": 0.808506695084094,
+  "leak_rate_faces_over_20px": 0.6403821102909248,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.5245112781954887
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.38913925191527715
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.1023454157782516
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.4257211264394026
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.07263513513513513
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.022435897435897436
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.35112205801860974
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.0108499095840868
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.3384544192503471
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.27887323943661974
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": -1.6639108657836914,
+   "background_hidden": 0.01267348842456854,
+   "at_target_recall": {
+    "threshold": 0.5060790181159973,
+    "recall": 0.3338254450716457,
+    "precision": 0.7302431610942249,
+    "target_reached": false
+   }
+  }
+ },
+ "hog-svm": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": -0.42490795254707336,
+  "AP50": 0.13481213829071936,
+  "AP50_95": 0.04093366362106911,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.0,
+    "recall": 0.0
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.09235476742043308,
+    "recall": 0.10187221000732893
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.4017507931859896,
+    "recall": 0.4530468060052988
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.7331810330200909,
+    "recall": 0.696
+   }
+  },
+  "precision": 0.38830997724278354,
+  "recall": 0.1502108140666265,
+  "leak_rate": 0.7946995320391048,
+  "background_hidden": 0.019999596187280685,
+  "leak_rate_no_margin": 0.8022517722281425,
+  "leak_rate_faces_over_20px": 0.6373425966131133,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.4733834586466165
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.31973862100045064
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.06636460554371001
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.3564017785885304
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.05320945945945946
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.03397435897435897
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.2939244663382594
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.03616636528028933
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.2853308653401203
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.223943661971831
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": -0.42490795254707336,
+   "background_hidden": 0.019999596187280685,
+   "at_target_recall": {
+    "threshold": -0.42797520756721497,
+    "recall": 0.2838905775075988,
+    "precision": 0.3733866362078812,
+    "target_reached": false
+   }
+  }
+ },
+ "yolo": {
+  "images": 1785,
+  "faces": 21583,
+  "threshold": 0.014880912378430367,
+  "AP50": 0.7517788199804207,
+  "AP50_95": 0.38797925368244995,
+  "by_size": {
+   "tiny": {
+    "faces": 2927,
+    "AP50": 0.2555723115885778,
+    "recall": 0.46190638879398704
+   },
+   "small": {
+    "faces": 15009,
+    "AP50": 0.7798981830048278,
+    "recall": 0.8469584915717236
+   },
+   "medium": {
+    "faces": 3397,
+    "AP50": 0.9642012368689185,
+    "recall": 0.9682072416838386
+   },
+   "large": {
+    "faces": 250,
+    "AP50": 0.9910025839875021,
+    "recall": 0.992
+   }
+  },
+  "precision": 0.21413101669343457,
+  "recall": 0.8154102766065885,
+  "leak_rate": 0.07320576379557986,
+  "background_hidden": 0.01999977194207058,
+  "leak_rate_no_margin": 0.09734513274336283,
+  "leak_rate_faces_over_20px": 0.018410768562744248,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 3325,
+     "recall": 0.9633082706766918
+    },
+    "normal": {
+     "faces": 4438,
+     "recall": 0.9628210905813429
+    },
+    "heavy": {
+     "faces": 3752,
+     "recall": 0.8931236673773987
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 8771,
+     "recall": 0.9691027248888382
+    },
+    "partial": {
+     "faces": 1184,
+     "recall": 0.9273648648648649
+    },
+    "heavy": {
+     "faces": 1560,
+     "recall": 0.7878205128205128
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 10962,
+     "recall": 0.9443532202152892
+    },
+    "atypical": {
+     "faces": 553,
+     "recall": 0.8589511754068716
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 10805,
+     "recall": 0.939379916705229
+    },
+    "extreme": {
+     "faces": 710,
+     "recall": 0.9535211267605633
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.014880912378430367,
+   "background_hidden": 0.01999977194207058,
+   "at_target_recall": {
+    "threshold": 0.1603730171918869,
+    "recall": 0.9000434216239688,
+    "precision": 0.8314480545527477,
+    "target_reached": true
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+# data and generated artifacts stay out of the public repo
+data/raw/**
+data/processed/**
+!data/**/.gitkeep
+models/**
+!models/.gitkeep
+logs/**
+!logs/.gitkeep
+runs/
+*.pt
+*.onnx
+*.joblib
+
+# python
+__pycache__/
+*.pyc
+.venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# os
+.DS_Store
+
+# trained weights are small and needed to run the demo
+!models/best.pt
+!models/hog_svm.joblib

@@ -1,0 +1,27 @@
+{
+ "none": {
+  "faces": 279,
+  "ssim": 1.0,
+  "still_detected": 0.974910394265233
+ },
+ "gaussian": {
+  "faces": 279,
+  "ssim": 0.532569870769254,
+  "still_detected": 0.6415770609318996
+ },
+ "gaussian (weak, 0.15)": {
+  "faces": 279,
+  "ssim": 0.7387694545043382,
+  "still_detected": 0.96415770609319
+ },
+ "pixelate": {
+  "faces": 279,
+  "ssim": 0.4467422121197928,
+  "still_detected": 0.48028673835125446
+ },
+ "fill": {
+  "faces": 279,
+  "ssim": 0.029428442239068566,
+  "still_detected": 0.3727598566308244
+ }
+}

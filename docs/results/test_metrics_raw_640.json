@@ -1,0 +1,97 @@
+{
+ "yolo": {
+  "images": 3226,
+  "faces": 39112,
+  "threshold": 0.010832833126187325,
+  "AP50": 0.6518060434811376,
+  "AP50_95": 0.3273737395968403,
+  "by_size": {
+   "tiny": {
+    "faces": 6349,
+    "AP50": 0.08786402375354736,
+    "recall": 0.20270908804536147
+   },
+   "small": {
+    "faces": 25434,
+    "AP50": 0.686404696238492,
+    "recall": 0.7726665093968703
+   },
+   "medium": {
+    "faces": 6890,
+    "AP50": 0.9566915717896689,
+    "recall": 0.9608127721335269
+   },
+   "large": {
+    "faces": 439,
+    "AP50": 0.9845985491191651,
+    "recall": 0.9840546697038725
+   }
+  },
+  "precision": 0.2437153331069373,
+  "recall": 0.7156115770096134,
+  "leak_rate": 0.09038146860298629,
+  "background_hidden": 0.020997954949278343,
+  "leak_rate_no_margin": 0.1279402740846799,
+  "leak_rate_faces_over_20px": 0.027954830614805522,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 4945,
+     "recall": 0.9757330637007078
+    },
+    "normal": {
+     "faces": 8469,
+     "recall": 0.936001889243122
+    },
+    "heavy": {
+     "faces": 6511,
+     "recall": 0.8304407925049916
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 14649,
+     "recall": 0.9579493480783671
+    },
+    "partial": {
+     "faces": 2236,
+     "recall": 0.8604651162790697
+    },
+    "heavy": {
+     "faces": 3040,
+     "recall": 0.7243421052631579
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 18734,
+     "recall": 0.916889078680474
+    },
+    "atypical": {
+     "faces": 1191,
+     "recall": 0.8245172124265323
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 18488,
+     "recall": 0.9099956728688879
+    },
+    "extreme": {
+     "faces": 1437,
+     "recall": 0.9290187891440501
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.010832833126187325,
+   "background_hidden": 0.019994629536999407,
+   "at_target_recall": {
+    "threshold": 0.018970677629113197,
+    "recall": 0.9000434216239688,
+    "precision": 0.5325796505652621,
+    "target_reached": true
+   }
+  }
+ }
+}

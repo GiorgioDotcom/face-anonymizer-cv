@@ -1,0 +1,287 @@
+{
+ "viola-jones": {
+  "images": 3226,
+  "faces": 39112,
+  "threshold": -1.6639108657836914,
+  "AP50": 0.14240783163317475,
+  "AP50_95": 0.05169199219209216,
+  "by_size": {
+   "tiny": {
+    "faces": 6349,
+    "AP50": 0.0,
+    "recall": 0.0
+   },
+   "small": {
+    "faces": 25434,
+    "AP50": 0.0972621052668125,
+    "recall": 0.10096720924746402
+   },
+   "medium": {
+    "faces": 6890,
+    "AP50": 0.41394414537440627,
+    "recall": 0.4528301886792453
+   },
+   "large": {
+    "faces": 439,
+    "AP50": 0.6670861304603373,
+    "recall": 0.6810933940774487
+   }
+  },
+  "precision": 0.6878446691176471,
+  "recall": 0.1530732256085089,
+  "leak_rate": 0.8325322151769278,
+  "background_hidden": 0.011708749531680754,
+  "leak_rate_no_margin": 0.8374667621190427,
+  "leak_rate_faces_over_20px": 0.6779924717691342,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 4945,
+     "recall": 0.5470171890798786
+    },
+    "normal": {
+     "faces": 8469,
+     "recall": 0.3095997166135317
+    },
+    "heavy": {
+     "faces": 6511,
+     "recall": 0.10090615880817079
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 14649,
+     "recall": 0.3902655471363233
+    },
+    "partial": {
+     "faces": 2236,
+     "recall": 0.08139534883720931
+    },
+    "heavy": {
+     "faces": 3040,
+     "recall": 0.027960526315789474
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 18734,
+     "recall": 0.31835166008327104
+    },
+    "atypical": {
+     "faces": 1191,
+     "recall": 0.016792611251049538
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 18488,
+     "recall": 0.3008437905668542
+    },
+    "extreme": {
+     "faces": 1437,
+     "recall": 0.29366736256089077
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": -1.6639108657836914,
+   "background_hidden": 0.01267348842456854,
+   "at_target_recall": {
+    "threshold": 0.5060790181159973,
+    "recall": 0.3338254450716457,
+    "precision": 0.7302431610942249,
+    "target_reached": false
+   }
+  }
+ },
+ "hog-svm": {
+  "images": 3226,
+  "faces": 39112,
+  "threshold": -0.42490795254707336,
+  "AP50": 0.114346798549126,
+  "AP50_95": 0.035609211227457,
+  "by_size": {
+   "tiny": {
+    "faces": 6349,
+    "AP50": 0.0,
+    "recall": 0.0
+   },
+   "small": {
+    "faces": 25434,
+    "AP50": 0.07216079629687505,
+    "recall": 0.08099394511284108
+   },
+   "medium": {
+    "faces": 6890,
+    "AP50": 0.3478566740869068,
+    "recall": 0.4
+   },
+   "large": {
+    "faces": 439,
+    "AP50": 0.6248629189431172,
+    "recall": 0.5763097949886105
+   }
+  },
+  "precision": 0.36142602495543674,
+  "recall": 0.12960216813254244,
+  "leak_rate": 0.8218705256698712,
+  "background_hidden": 0.022629031142075214,
+  "leak_rate_no_margin": 0.831074861934956,
+  "leak_rate_faces_over_20px": 0.6720200752823087,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 4945,
+     "recall": 0.49443882709807885
+    },
+    "normal": {
+     "faces": 8469,
+     "recall": 0.26118786161294133
+    },
+    "heavy": {
+     "faces": 6511,
+     "recall": 0.06327753033328214
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 14649,
+     "recall": 0.3306027715202403
+    },
+    "partial": {
+     "faces": 2236,
+     "recall": 0.0626118067978533
+    },
+    "heavy": {
+     "faces": 3040,
+     "recall": 0.028289473684210528
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 18734,
+     "recall": 0.26833564641827695
+    },
+    "atypical": {
+     "faces": 1191,
+     "recall": 0.03526448362720403
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 18488,
+     "recall": 0.25816745997403723
+    },
+    "extreme": {
+     "faces": 1437,
+     "recall": 0.20598469032707029
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": -0.42490795254707336,
+   "background_hidden": 0.019999596187280685,
+   "at_target_recall": {
+    "threshold": -0.42797520756721497,
+    "recall": 0.2838905775075988,
+    "precision": 0.3733866362078812,
+    "target_reached": false
+   }
+  }
+ },
+ "yolo": {
+  "images": 3226,
+  "faces": 39112,
+  "threshold": 0.014880912378430367,
+  "AP50": 0.7686539414868032,
+  "AP50_95": 0.39193185939025277,
+  "by_size": {
+   "tiny": {
+    "faces": 6349,
+    "AP50": 0.3327742056513533,
+    "recall": 0.5243345408725784
+   },
+   "small": {
+    "faces": 25434,
+    "AP50": 0.8034285533328928,
+    "recall": 0.8671070220964063
+   },
+   "medium": {
+    "faces": 6890,
+    "AP50": 0.9597377244743099,
+    "recall": 0.9641509433962264
+   },
+   "large": {
+    "faces": 439,
+    "AP50": 0.9846005940522484,
+    "recall": 0.9840546697038725
+   }
+  },
+  "precision": 0.22813565278509929,
+  "recall": 0.8298731847003478,
+  "leak_rate": 0.0424677848230722,
+  "background_hidden": 0.021132753090570604,
+  "leak_rate_no_margin": 0.06466046226222132,
+  "leak_rate_faces_over_20px": 0.019523212045169384,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 4945,
+     "recall": 0.9787664307381193
+    },
+    "normal": {
+     "faces": 8469,
+     "recall": 0.9617428267800212
+    },
+    "heavy": {
+     "faces": 6511,
+     "recall": 0.8806634925510675
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 14649,
+     "recall": 0.973854870639634
+    },
+    "partial": {
+     "faces": 2236,
+     "recall": 0.8998211091234347
+    },
+    "heavy": {
+     "faces": 3040,
+     "recall": 0.8029605263157895
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 18734,
+     "recall": 0.9440055514038647
+    },
+    "atypical": {
+     "faces": 1191,
+     "recall": 0.8681780016792612
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 18488,
+     "recall": 0.9387170056252705
+    },
+    "extreme": {
+     "faces": 1437,
+     "recall": 0.9491997216423104
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.014880912378430367,
+   "background_hidden": 0.01999977194207058,
+   "at_target_recall": {
+    "threshold": 0.1603730171918869,
+    "recall": 0.9000434216239688,
+    "precision": 0.8314480545527477,
+    "target_reached": true
+   }
+  }
+ }
+}

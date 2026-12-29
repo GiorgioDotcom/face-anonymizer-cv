@@ -1,0 +1,97 @@
+{
+ "yolo": {
+  "images": 3226,
+  "faces": 39112,
+  "threshold": 0.07408155500888824,
+  "AP50": 0.775386276879561,
+  "AP50_95": 0.3924784000560249,
+  "by_size": {
+   "tiny": {
+    "faces": 6349,
+    "AP50": 0.3477090467608146,
+    "recall": 0.47535044888958894
+   },
+   "small": {
+    "faces": 25434,
+    "AP50": 0.8159497277015231,
+    "recall": 0.8207910670755681
+   },
+   "medium": {
+    "faces": 6890,
+    "AP50": 0.9480079282639706,
+    "recall": 0.9322206095791001
+   },
+   "large": {
+    "faces": 439,
+    "AP50": 0.9489803382918771,
+    "recall": 0.9567198177676538
+   }
+  },
+  "precision": 0.6042383376909316,
+  "recall": 0.7858713438330946,
+  "leak_rate": 0.1253835140110452,
+  "background_hidden": 0.019398520327767652,
+  "leak_rate_no_margin": 0.15611577009613417,
+  "leak_rate_faces_over_20px": 0.06609786700125471,
+  "recall_by_attribute": {
+   "blur": {
+    "none": {
+     "faces": 4945,
+     "recall": 0.9650151668351871
+    },
+    "normal": {
+     "faces": 8469,
+     "recall": 0.9377730546699728
+    },
+    "heavy": {
+     "faces": 6511,
+     "recall": 0.8101674090001536
+    }
+   },
+   "occlusion": {
+    "none": {
+     "faces": 14649,
+     "recall": 0.9549457300839648
+    },
+    "partial": {
+     "faces": 2236,
+     "recall": 0.8443649373881932
+    },
+    "heavy": {
+     "faces": 3040,
+     "recall": 0.6947368421052632
+    }
+   },
+   "pose": {
+    "typical": {
+     "faces": 18734,
+     "recall": 0.9095761716664887
+    },
+    "atypical": {
+     "faces": 1191,
+     "recall": 0.7968094038623006
+    }
+   },
+   "illumination": {
+    "normal": {
+     "faces": 18488,
+     "recall": 0.901070964950238
+    },
+    "extreme": {
+     "faces": 1437,
+     "recall": 0.9255393180236604
+    }
+   }
+  },
+  "operating_point_on_val": {
+   "threshold": 0.07408155500888824,
+   "background_hidden": 0.019999213366433014,
+   "at_target_recall": {
+    "threshold": 0.07563601434230804,
+    "recall": 0.9000434216239688,
+    "precision": 0.7939328941320668,
+    "target_reached": true
+   }
+  }
+ }
+}
